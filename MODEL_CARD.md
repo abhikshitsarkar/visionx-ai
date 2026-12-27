@@ -15,4 +15,5 @@ images reach "likely AI-generated" and at most 5% of AI validation images fall t
 - Never use it alone to accuse someone, or for legal, hiring, school or other serious decisions.
 - It looks at pixels only and does not read metadata or Content Credentials.
 
-**Availability.** The trained model is not shared. See [README.md](README.md).
+**Availability.** The trained model is on [Hugging Face](https://huggingface.co/abhikshitsarkar007/visionx-ai) under
+CC BY-NC 4.0, for research and other non-commercial use.

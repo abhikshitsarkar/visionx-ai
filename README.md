@@ -4,7 +4,8 @@ VisionX AI estimates whether a picture was made by an AI image generator. It loo
 gives a score from 0 to 1 with one of three answers: *likely AI-generated*, *uncertain* or *likely real*.
 
 This repository holds the code for the paper **"VisionX AI: Design and Training of an AI-Generated Image
-Detector"** by Abhikshit Sarkar.
+Detector"** by Abhikshit Sarkar. The trained model is on Hugging Face:
+**[abhikshitsarkar007/visionx-ai](https://huggingface.co/abhikshitsarkar007/visionx-ai)**.
 
 ## What is here
 
@@ -26,13 +27,22 @@ Detector"** by Abhikshit Sarkar.
 
 - **The author's photographs.** They are private. The people in them allowed their use for this work and
   asked that they not be shared publicly.
-- **The trained model.** It learned partly from those photographs, and part of its other training data is for
-  research use only.
+- **The trained model.** It is on [Hugging Face](https://huggingface.co/abhikshitsarkar007/visionx-ai), under CC BY-NC 4.0,
+  because part of its training data is offered for research only.
 - **The public images.** Download them from their own pages, listed in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 Without the private photographs, a new training run will give similar but not identical results.
 
 ## How to use it
+
+```bash
+pip install torch torchvision timm pillow pillow-heif huggingface_hub safetensors
+
+# Score images with the trained model (the first run downloads 186 MB)
+python predict.py photo.jpg --checkpoint abhikshitsarkar007/visionx-ai
+```
+
+This runs on a normal computer without a GPU. To train your own model:
 
 ```bash
 pip install -r requirements.txt
@@ -41,7 +51,7 @@ pip install -r requirements.txt
 python train.py --data older=data/aigc --data newest=data/mllm --data myphotos=data/myphotos \
     --epochs 5 --batch-size 48 --max-per-class 15000 --output-dir artifacts
 
-# Score images
+# Score images with your own model
 python predict.py photo.jpg --checkpoint artifacts/visionx_ai.pt
 ```
 
@@ -59,6 +69,9 @@ Training needs a GPU. Version 4 was trained on Kaggle in about 10 minutes, after
 Each version was tested on images from its own training sources, so **these rows cannot be ranked against
 each other**. Version 2 has the best scores but wrongly flagged real phone photos. When the version 4 test
 images were halved in size and compressed, the share of AI images caught fell to 47.1%. The paper explains why.
+
+In a separate small test on 44 pictures collected by the author, version 4 caught 12 of 16 AI images and raised no
+false alarm on 28 real photos. The sample is too small to give a reliable rate.
 
 ## Known issue
 
@@ -81,4 +94,5 @@ While developing this software, help from AI was taken.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The SigLIP weights and the public images have their own licences.
+The code is under the [MIT licence](LICENSE). The trained model on Hugging Face is under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for non-commercial use. The SigLIP weights and the public images have their own licences.

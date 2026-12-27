@@ -1,5 +1,6 @@
 """Score images with a trained VisionX AI checkpoint.
 
+    python predict.py photo.jpg --checkpoint abhikshitsarkar007/visionx-ai
     python predict.py photos --checkpoint artifacts/visionx_ai.pt
     python predict.py photo.jpg another.png --checkpoint artifacts/visionx_ai.pt
 
