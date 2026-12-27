@@ -5,6 +5,7 @@ numpy>=1.26
 Pillow>=10
 pillow-heif>=0.16
 huggingface_hub>=0.24
+safetensors>=0.4
 # API server (optional)
 fastapi>=0.110
 uvicorn>=0.29

@@ -153,3 +153,20 @@ def test_version_1(tmp_path):
     out = run(["predict.py", tmp_path / "d" / "test" / "REAL" / "0.png", "--checkpoint",
                tmp_path / "out" / "visionx_ai_v1.pt"], v1)
     assert 0 <= json.loads(out)["ai_generated_score"] <= 1
+
+
+def test_published_folder_gives_the_same_answer(trained, tmp_path):
+    """A folder in the Hugging Face layout must score exactly like the .pt file it came from."""
+    from safetensors.torch import save_file
+
+    from visionx_ai.predictor import Predictor, load_checkpoint
+
+    pt = trained / "artifacts" / "visionx_ai.pt"
+    ckpt = load_checkpoint(pt)
+    save_file({k: v.contiguous().clone() for k, v in ckpt.pop("state_dict").items()}, tmp_path / "model.safetensors")
+    keep = ("backbone", "image_size", "mean", "std", "thresholds")
+    (tmp_path / "config.json").write_text(json.dumps({k: ckpt[k] for k in keep}), encoding="utf-8")
+    image = trained / "one" / "REAL" / "0.png"
+    assert Predictor(pt, "cpu").score_path(image) == Predictor(tmp_path, "cpu").score_path(image)
+    with pytest.raises(FileNotFoundError):
+        load_checkpoint("missing/visionx_ai.pt")

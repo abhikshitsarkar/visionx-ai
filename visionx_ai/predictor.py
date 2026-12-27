@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 
 import numpy as np
@@ -49,11 +50,29 @@ def crops(image: Image.Image, size: int) -> list[Image.Image]:
     return out
 
 
+def load_checkpoint(source: str | Path) -> dict:
+    """Read a .pt file made by train.py, a folder with config.json and model.safetensors, or a model name
+    on Hugging Face such as "name/visionx-ai" (downloaded once, then kept on this computer)."""
+    path = Path(source)
+    if path.is_file():
+        return torch.load(path, map_location="cpu", weights_only=True)
+    if path.suffix == ".pt":
+        raise FileNotFoundError(f"No model file at {path}")
+    if not path.is_dir():
+        from huggingface_hub import snapshot_download
+
+        path = Path(snapshot_download(str(source), allow_patterns=["config.json", "model.safetensors"]))
+    from safetensors.torch import load_file
+
+    config = json.loads((path / "config.json").read_text(encoding="utf-8"))
+    return {**config, "state_dict": load_file(path / "model.safetensors")}
+
+
 class Predictor:
     def __init__(self, checkpoint: str | Path, device: str | None = None):
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.model_name = f"VisionX AI {__version__}"
-        ckpt = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        ckpt = load_checkpoint(checkpoint)
         self.meta = {k: v for k, v in ckpt.items() if k != "state_dict"}
         self.model = VisionXNet(ckpt["backbone"], pretrained=False)
         self.model.load_state_dict(ckpt["state_dict"])

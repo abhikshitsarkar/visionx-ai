@@ -10,6 +10,7 @@ my-photos/
 *.bmp
 *.zip
 *.pt
+*.safetensors
 *.onnx
 *.ipynb_checkpoints
 .ipynb_checkpoints/
