@@ -204,6 +204,9 @@ def main():
         sched = torch.optim.lr_scheduler.OneCycleLR(
             opt, max_lr=[g["lr"] for g in groups_], total_steps=steps, pct_start=0.1)
         model.train()
+        # Known issue, kept as it was when version 4 was trained: with persistent workers the new
+        # epoch number does not reach the workers, so each image gets the same random changes in
+        # every epoch. To fix it, set persistent_workers=False in loader() above.
         train_ds.epoch = epoch
         running, n = 0.0, 0
         for step, (x, y, _) in enumerate(train_dl, 1):

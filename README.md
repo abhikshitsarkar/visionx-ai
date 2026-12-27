@@ -60,6 +60,13 @@ Each version was tested on images from its own training sources, so **these rows
 each other**. Version 2 has the best scores but wrongly flagged real phone photos. When the version 4 test
 images were halved in size and compressed, the share of AI images caught fell to 47.1%. The paper explains why.
 
+## Known issue
+
+The random training changes were meant to be new in every epoch, but in version 4 they stayed the same. With
+persistent data workers, the new epoch number does not reach the workers. The code is kept as it was used for
+the paper, and `tests/test_visionx.py` shows the effect. To fix it, set `persistent_workers=False` in
+`train.py`.
+
 ## Limits
 
 - A score is an estimate, not proof. Do not use it alone to accuse someone, or for legal, hiring or school
