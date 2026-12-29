@@ -1,4 +1,4 @@
-"""Train VisionX AI v2: an AI-generated image detector.
+"""Train VisionX AI v2: an image detector.
 
 Example (Kaggle / Colab GPU):
     python train.py \

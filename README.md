@@ -3,8 +3,8 @@
 VisionX AI estimates whether a picture was made by an AI image generator. It looks only at the pixels and
 gives a score from 0 to 1 with one of three answers: *likely AI-generated*, *uncertain* or *likely real*.
 
-This repository holds the code for the paper **"VisionX AI: Design and Training of an AI-Generated Image
-Detector"** by Abhikshit Sarkar. The trained model is on Hugging Face:
+This repository holds the code for the paper **"Uncertain by Design: VisionX AI, a Three-Way Detector for
+AI-Generated Images"** by Abhikshit Sarkar. The trained model is on Hugging Face:
 **[abhikshitsarkar007/visionx-ai](https://huggingface.co/abhikshitsarkar007/visionx-ai)**.
 
 ## What is here
